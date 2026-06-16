@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Knowledge Graph - Aprendizaje Automático</title>
+
+  <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      color: #1f2937;
+    }
+
+    header {
+      background: linear-gradient(90deg, #0f172a, #1e3a8a);
+      color: white;
+      padding: 24px 40px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 30px;
+    }
+
+    header p {
+      margin-top: 8px;
+      font-size: 15px;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: 28% 72%;
+      height: calc(100vh - 120px);
+    }
+
+    .sidebar {
+      padding: 24px;
+      background-color: white;
+      border-right: 1px solid #d1d5db;
+      overflow-y: auto;
+    }
+
+    .sidebar h2 {
+      color: #1e3a8a;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .sidebar p {
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .legend {
+      margin-top: 20px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .color-box {
+      width: 16px;
+      height: 16px;
+      margin-right: 8px;
+      border-radius: 4px;
+    }
+
+    #network {
+      width: 100%;
+      height: 100%;
+      background-color: #eef2ff;
+    }
+
+    footer {
+      font-size: 12px;
+      text-align: center;
+      padding: 8px;
+      background-color: #e5e7eb;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Knowledge Graph: Aprendizaje Automático</h1>
+  <p>Ontología construida mediante técnicas de NLP a partir de Wikipedia</p>
+</header>
+
+<div class="container">
+
+  <aside class="sidebar">
+    <h2>Descripción del Proyecto</h2>
+    <p>
+      Esta aplicación presenta un Knowledge Graph sobre el tema de Aprendizaje Automático.
+      El grafo fue construido a partir de entidades, conceptos y relaciones extraídas mediante
+      técnicas de Procesamiento de Lenguaje Natural.
+    </p>
+
+    <h2>Ontología</h2>
+    <p>
+      La ontología organiza el conocimiento en cinco dimensiones: dominio, tipos de aprendizaje,
+      modelos y algoritmos, técnicas relacionadas y aplicaciones.
+    </p>
+
+    <h2>Técnicas NLP Utilizadas</h2>
+    <p>
+      Se utilizaron extracción de texto, limpieza, normalización, detección de entidades,
+      identificación de conceptos clave y definición de relaciones semánticas.
+    </p>
+
+    <div class="legend">
+      <h2>Leyenda</h2>
+
+      <div class="legend-item"><div class="color-box" style="background:#2563eb"></div>Dominio principal</div>
+      <div class="legend-item"><div class="color-box" style="background:#16a34a"></div>Tipos de aprendizaje</div>
+      <div class="legend-item"><div class="color-box" style="background:#f97316"></div>Modelos y algoritmos</div>
+      <div class="legend-item"><div class="color-box" style="background:#9333ea"></div>Técnicas relacionadas</div>
+      <div class="legend-item"><div class="color-box" style="background:#dc2626"></div>Aplicaciones</div>
+    </div>
+  </aside>
+
+  <main>
+    <div id="network"></div>
+  </main>
+
+</div>
+
+<footer>
+  Fuente base: Wikipedia - Aprendizaje automático
+</footer>
+
+<script>
+  const nodes = new vis.DataSet([
+    { id: 1, label: "Aprendizaje automático", group: "dominio" },
+    { id: 2, label: "Inteligencia artificial", group: "dominio" },
+    { id: 3, label: "Ciencias de la computación", group: "dominio" },
+    { id: 4, label: "Datos", group: "dominio" },
+    { id: 5, label: "Modelo", group: "dominio" },
+
+    { id: 6, label: "Aprendizaje supervisado", group: "tipo" },
+    { id: 7, label: "Aprendizaje no supervisado", group: "tipo" },
+    { id: 8, label: "Aprendizaje semisupervisado", group: "tipo" },
+    { id: 9, label: "Clasificación", group: "tipo" },
+    { id: 10, label: "Agrupamiento", group: "tipo" },
+
+    { id: 11, label: "Árboles de decisión", group: "modelo" },
+    { id: 12, label: "Redes neuronales artificiales", group: "modelo" },
+    { id: 13, label: "Máquinas de vectores de soporte", group: "modelo" },
+    { id: 14, label: "Redes bayesianas", group: "modelo" },
+    { id: 15, label: "Algoritmos genéticos", group: "modelo" },
+    { id: 16, label: "Reglas de asociación", group: "modelo" },
+
+    { id: 17, label: "Reconocimiento de patrones", group: "tecnica" },
+    { id: 18, label: "Estadística inferencial", group: "tecnica" },
+    { id: 19, label: "Minería de datos", group: "tecnica" },
+    { id: 20, label: "Procesamiento de lenguaje natural", group: "tecnica" },
+
+    { id: 21, label: "Motores de búsqueda", group: "aplicacion" },
+    { id: 22, label: "Diagnóstico médico", group: "aplicacion" },
+    { id: 23, label: "Detección de fraude", group: "aplicacion" },
+    { id: 24, label: "Análisis de mercado", group: "aplicacion" },
+    { id: 25, label: "Reconocimiento del habla", group: "aplicacion" },
+    { id: 26, label: "Robótica", group: "aplicacion" }
+  ]);
+
+  const edges = new vis.DataSet([
+    { from: 1, to: 2, label: "es rama de" },
+    { from: 1, to: 3, label: "pertenece a" },
+    { from: 1, to: 4, label: "aprende de" },
+    { from: 1, to: 5, label: "genera" },
+
+    { from: 1, to: 6, label: "incluye" },
+    { from: 1, to: 7, label: "incluye" },
+    { from: 1, to: 8, label: "incluye" },
+
+    { from: 6, to: 9, label: "resuelve" },
+    { from: 7, to: 10, label: "resuelve" },
+
+    { from: 1, to: 11, label: "utiliza" },
+    { from: 1, to: 12, label: "utiliza" },
+    { from: 1, to: 13, label: "utiliza" },
+    { from: 1, to: 14, label: "utiliza" },
+    { from: 1, to: 15, label: "utiliza" },
+    { from: 1, to: 16, label: "utiliza" },
+
+    { from: 1, to: 17, label: "se relaciona con" },
+    { from: 1, to: 18, label: "se apoya en" },
+    { from: 1, to: 19, label: "se relaciona con" },
+    { from: 1, to: 20, label: "se relaciona con" },
+
+    { from: 1, to: 21, label: "se aplica en" },
+    { from: 1, to: 22, label: "se aplica en" },
+    { from: 1, to: 23, label: "se aplica en" },
+    { from: 1, to: 24, label: "se aplica en" },
+    { from: 1, to: 25, label: "se aplica en" },
+    { from: 1, to: 26, label: "se aplica en" }
+  ]);
+
+  const container = document.getElementById("network");
+
+  const data = {
+    nodes: nodes,
+    edges: edges
+  };
+
+  const options = {
+    nodes: {
+      shape: "dot",
+      size: 22,
+      font: {
+        size: 15,
+        face: "Arial"
+      },
+      borderWidth: 2
+    },
+    edges: {
+      arrows: "to",
+      font: {
+        size: 12,
+        align: "middle"
+      },
+      color: "#64748b"
+    },
+    groups: {
+      dominio: { color: { background: "#2563eb", border: "#1e40af" }, font: { color: "white" } },
+      tipo: { color: { background: "#16a34a", border: "#166534" }, font: { color: "white" } },
+      modelo: { color: { background: "#f97316", border: "#c2410c" }, font: { color: "white" } },
+      tecnica: { color: { background: "#9333ea", border: "#6b21a8" }, font: { color: "white" } },
+      aplicacion: { color: { background: "#dc2626", border: "#991b1b" }, font: { color: "white" } }
+    },
+    physics: {
+      enabled: true,
+      barnesHut: {
+        gravitationalConstant: -6000,
+        centralGravity: 0.3,
+        springLength: 160
+      }
+    },
+    interaction: {
+      hover: true,
+      navigationButtons: true,
+      keyboard: true
+    }
+  };
+
+  new vis.Network(container, data, options);
+</script>
+
+</body>
+</html>
